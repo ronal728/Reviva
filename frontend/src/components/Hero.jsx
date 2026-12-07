@@ -19,13 +19,19 @@ export default function Hero() {
             <a href="#contacto" className="boton boton--borde">Agendar diagnóstico</a>
           </div>
         </div>
-        <img
-          src="img/dispositivos.png"
-          alt="Laptop, celular, control y audífonos sobre una mesa con luz de neón"
-          className="hero__imagen"
-          width="650"
-          height="370"
-        />
+        <div className="hero__visual">
+          <div className="hero__marco">
+            <img
+              src="img/dispositivos.png"
+              alt="Laptop, celular, control y audífonos sobre una mesa con luz de neón"
+              className="hero__imagen"
+              width="650"
+              height="370"
+            />
+          </div>
+          <span className="hero__chip hero__chip--arriba">Diagnóstico rápido</span>
+          <span className="hero__chip hero__chip--abajo">Atención virtual y presencial</span>
+        </div>
       </div>
 
       <ul className="beneficios">
