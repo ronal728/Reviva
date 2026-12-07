@@ -192,6 +192,12 @@ img { display: block; max-width: 100%; }
   perspective: 1400px;
 }
 .vitrina {
+  --giro-x: 0deg;
+  --giro-y: 0deg;
+  --luz-x: 50%;
+  --luz-y: 30%;
+  --fondo-x: 0px;
+  --fondo-y: 0px;
   position: relative;
   padding: 10px;
   border-radius: 28px;
@@ -200,17 +206,38 @@ img { display: block; max-width: 100%; }
   box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), 0 40px 120px rgba(0, 194, 171, .18), 0 30px 80px rgba(0, 0, 0, .7);
   transform: rotateX(12deg) scale(.96);
   transform-origin: center top;
-  transition: transform 1s cubic-bezier(.2, .7, .2, 1);
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(.2, .7, .2, 1), box-shadow .4s ease;
 }
-.hero__vitrina.visible .vitrina { transform: rotateX(0) scale(1); }
+.hero__vitrina.visible .vitrina { transform: rotateX(var(--giro-x)) rotateY(var(--giro-y)) scale(1); }
+.vitrina--activa { transition: transform .15s ease-out, box-shadow .4s ease; }
+.hero__vitrina.visible .vitrina--activa {
+  box-shadow: 0 0 0 1px rgba(166, 255, 0, .35), 0 40px 140px rgba(166, 255, 0, .22), 0 30px 80px rgba(0, 0, 0, .7);
+}
+.vitrina__marco {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+}
 .vitrina img {
   width: 100%;
   height: auto;
   aspect-ratio: 650 / 335;
   object-fit: cover;
   object-position: top;
-  border-radius: 20px;
+  transform: translate(var(--fondo-x), var(--fondo-y)) scale(1.06);
+  transition: transform .3s ease-out;
 }
+.vitrina__reflejo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--luz-x) var(--luz-y), rgba(255, 255, 255, .14), transparent 55%);
+  opacity: 0;
+  transition: opacity .3s ease;
+  mix-blend-mode: screen;
+}
+.vitrina--activa .vitrina__reflejo { opacity: 1; }
 .vitrina::after {
   content: "";
   position: absolute;
@@ -218,6 +245,63 @@ img { display: block; max-width: 100%; }
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--lime), var(--teal), transparent);
 }
+.vitrina__pista { margin-top: 18px; color: var(--gris); font-size: 14px; }
+
+/* Puntos para tocar sobre la imagen */
+.punto { position: absolute; z-index: 3; transform: translate(-50%, -50%); }
+.punto__boton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  background: var(--lime);
+  color: var(--dark);
+  font: 700 20px/1 var(--texto);
+  box-shadow: 0 0 0 4px rgba(166, 255, 0, .25), 0 4px 14px rgba(0, 0, 0, .5);
+  transition: transform .25s ease;
+}
+.punto__boton::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--lime);
+  animation: onda 2s ease-out infinite;
+}
+.punto__boton span { transition: transform .25s ease; }
+.punto--abierto .punto__boton { transform: scale(1.1); }
+.punto--abierto .punto__boton span { transform: rotate(45deg); }
+.punto__globo {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 210px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  text-align: left;
+  background: rgba(8, 14, 19, .9);
+  border: 1px solid rgba(166, 255, 0, .35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .55);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-6px, -50%);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.punto--izq .punto__globo { left: auto; right: calc(100% + 12px); transform: translate(6px, -50%); }
+.punto--abierto .punto__globo { opacity: 1; pointer-events: auto; transform: translate(0, -50%); }
+.punto__globo strong { font-size: 15px; }
+.punto__globo span { color: var(--gris-claro); font-size: 13px; }
+.punto__globo em { color: var(--lime); font-style: normal; font-weight: 600; font-size: 13px; margin-top: 4px; }
+@keyframes onda { from { transform: scale(1); opacity: .9; } to { transform: scale(1.8); opacity: 0; } }
+
 .vitrina__chip {
   position: absolute;
   display: inline-flex;
@@ -472,7 +556,11 @@ img { display: block; max-width: 100%; }
   .hero__intro { font-size: 16px; }
   .hero__vitrina { margin-top: 44px; }
   .vitrina { padding: 6px; border-radius: 20px; }
-  .vitrina img { border-radius: 15px; }
+  .vitrina__marco { border-radius: 15px; }
+  .punto__boton { width: 28px; height: 28px; font-size: 17px; }
+  .punto__globo { width: 150px; padding: 10px 12px; }
+  .punto__globo strong { font-size: 14px; }
+  .punto__globo span, .punto__globo em { font-size: 12px; }
   .vitrina__chip { font-size: 12px; padding: 7px 12px; }
   .vitrina__chip--1 { top: -16px; left: 8px; }
   .vitrina__chip--2 { bottom: -16px; right: 8px; }
