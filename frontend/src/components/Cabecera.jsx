@@ -7,7 +7,7 @@ export default function Cabecera() {
   return (
     <nav className="cabecera">
       <a href="#inicio" className="marca" aria-label="Reviva Soluciones Tec, inicio">
-        <img src="/img/logo-r.png" alt="" className="marca__r" width="46" height="44" />
+        <img src="img/logo-r.png" alt="" className="marca__r" width="46" height="44" />
         <span className="marca__texto">
           <span className="marca__nombre">eviva</span>
           <span className="marca__descriptor">SOLUCIONES TEC</span>

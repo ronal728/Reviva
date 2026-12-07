@@ -20,7 +20,7 @@ export default function Hero() {
           </div>
         </div>
         <img
-          src="/img/dispositivos.png"
+          src="img/dispositivos.png"
           alt="Laptop, celular, control y audífonos sobre una mesa con luz de neón"
           className="hero__imagen"
           width="650"
