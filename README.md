@@ -10,11 +10,4 @@ Abre `index.html` en tu navegador (doble clic).
 
 ## Imágenes
 
-Las imágenes de la carpeta `img/` son **temporales**. Para poner las reales del Figma, reemplaza cada archivo por la imagen exportada con el **mismo nombre**:
-
-| Archivo | Capa en Figma |
-|---|---|
-| `img/logo-r.svg` | R eléctrica vectorial |
-| `img/dispositivos.png` | Ilustración / dispositivos |
-| `img/ciberseguridad.png` | Ilustración / ciberseguridad |
-| `img/celulares.png` … `img/soporte-ti.png` | Ilustración / Celulares … Soporte TI |
+Todas las imágenes de `img/` salen del diseño de Figma. Los íconos de celulares, computadores, impresoras y soporte TI se recortaron de una captura de la pantalla completa, así que tienen un poco menos de nitidez; se pueden reemplazar por una exportación de Figma con el mismo nombre de archivo.
